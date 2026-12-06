@@ -35,54 +35,75 @@ function Picture({ slide, first }: { slide: Slide; first: boolean }) {
 
 /**
  * Héros plein écran avec images d’arrière-plan en fondu enchaîné.
- * - 6 s par image, transition 1,2 s, léger zoom (désactivés si « réduire les animations »).
- * - Pause au survol, au focus clavier et via le bouton pause (WCAG 2.2.2).
- * - Seule la première image est rendue au prérendu ; les suivantes sont montées après chargement.
+ * - 6 s par image, transition 1,2 s, léger zoom (zoom désactivé si « réduire les animations », défilement conservé).
+ * - Pause au survol à la souris, au focus clavier et via le bouton pause (WCAG 2.2.2) ; jamais bloqué par un toucher.
+ * - Seule la première image est rendue au prérendu ; chaque image suivante est préchargée pendant l’affichage de la courante.
  */
 export function HeroCarousel({ slides, children }: { slides: Slide[]; children: ReactNode }) {
   const [index, setIndex] = useState(0)
-  const [mounted, setMounted] = useState(false)
+  // Nombre de diapositives montées : la première au prérendu, les autres au fil du défilement.
+  const [mountedCount, setMountedCount] = useState(1)
   const [hover, setHover] = useState(false)
+  const [focusPaused, setFocusPaused] = useState(false)
   const [userPaused, setUserPaused] = useState(false)
-  const [reduced, setReduced] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const root = useRef<HTMLElement>(null)
 
+  // Précharge l’image suivante pendant l’affichage de la courante (la première tout de suite après l’hydratation).
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)')
-    setReduced(mq.matches)
-    const onChange = () => setReduced(mq.matches)
-    mq.addEventListener('change', onChange)
-    // Les images suivantes ne sont chargées qu’une fois la page prête, pour préserver le LCP.
-    const mount = () => setMounted(true)
-    let t: number | undefined
-    if (document.readyState === 'complete') t = window.setTimeout(mount, 800)
-    else window.addEventListener('load', () => (t = window.setTimeout(mount, 800)), { once: true })
-    return () => { mq.removeEventListener('change', onChange); if (t) clearTimeout(t) }
+    const t = window.setTimeout(() => setMountedCount((c) => Math.max(c, Math.min(slides.length, index + 2))), index === 0 ? 1200 : 0)
+    return () => clearTimeout(t)
+  }, [index, slides.length])
+
+  // Onglet masqué : on suspend, puis on reprend dès qu’il redevient visible.
+  useEffect(() => {
+    const onVis = () => setHidden(document.visibilityState === 'hidden')
+    document.addEventListener('visibilitychange', onVis)
+    return () => document.removeEventListener('visibilitychange', onVis)
   }, [])
 
-  const paused = hover || userPaused || reduced || !mounted
+  // Défilement automatique : avance quoi qu’il arrive (l’image suivante est montée si besoin).
+  // « Réduire les animations » garde le défilement, en fondu simple sans zoom (voir CSS).
+  const paused = hover || focusPaused || userPaused || hidden
   useEffect(() => {
     if (paused) return
-    const id = window.setTimeout(() => setIndex((i) => (i + 1) % slides.length), INTERVAL)
+    const id = window.setTimeout(() => {
+      setIndex((i) => {
+        const n = (i + 1) % slides.length
+        setMountedCount((c) => Math.max(c, Math.min(slides.length, n + 1)))
+        return n
+      })
+    }, INTERVAL)
     return () => clearTimeout(id)
   }, [paused, index, slides.length])
 
-  const go = useCallback((i: number) => setIndex(i), [])
+  const go = useCallback((i: number) => {
+    setMountedCount((c) => Math.max(c, i + 1))
+    setIndex(i)
+  }, [])
 
+  // Pause au survol uniquement avec une vraie souris (jamais après un toucher sur mobile).
+  const canHover = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  const mounted = mountedCount
   return (
     <section
       ref={root}
       className="hero-carousel relative isolate flex min-h-[600px] items-end overflow-hidden bg-forest-900 sm:min-h-[640px] lg:h-[calc(100svh-72px)] lg:max-h-[860px] lg:items-center"
       aria-roledescription="carrousel"
       aria-label="Images de la ferme JMT PLUS"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-      onFocus={() => setHover(true)}
-      onBlur={(e) => { if (!root.current?.contains(e.relatedTarget as Node)) setHover(false) }}
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse' && canHover()) setHover(true) }}
+      onPointerLeave={() => setHover(false)}
+      onFocus={(e) => {
+        // Pause seulement pour une navigation au clavier (focus visible), pas après un tap.
+        let kb = false
+        try { kb = (e.target as HTMLElement).matches(':focus-visible') } catch { kb = false }
+        setFocusPaused(kb)
+      }}
+      onBlur={(e) => { if (!root.current?.contains(e.relatedTarget as Node)) setFocusPaused(false) }}
     >
       <div className="absolute inset-0 -z-10">
         {slides.map((s, i) =>
-          i === 0 || mounted ? (
+          i < mounted ? (
             <div
               key={s.name}
               className={`hero-slide absolute inset-0 ${i === index ? 'is-active' : ''}`}

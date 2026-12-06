@@ -109,6 +109,6 @@
   .hero-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0) 82%); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide { transition: none; }
+  .hero-slide { transition: opacity 0.8s linear; }
   .hero-zoom, .hero-slide.is-active .hero-zoom { transform: none; transition: none; }
 }
