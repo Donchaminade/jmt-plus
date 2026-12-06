@@ -1,0 +1,133 @@
+{
+ "hero-ferme": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   768,
+   1280,
+   1920
+  ]
+ },
+ "truie-porcelets": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "compost": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "viande-porc": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "hygiene-enclos": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "porcs-vivants": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "alimentation": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "gestion-sanitaire": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "innovation": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1200
+  ]
+ },
+ "ferme-enclos": {
+  "w": 1040,
+  "h": 468,
+  "widths": [
+   480,
+   800,
+   1040
+  ]
+ },
+ "ferme-porc-enclos": {
+  "w": 1040,
+  "h": 468,
+  "widths": [
+   480,
+   800,
+   1040
+  ]
+ },
+ "ferme-truie-porcelets": {
+  "w": 720,
+  "h": 944,
+  "widths": [
+   480,
+   720
+  ]
+ },
+ "ferme-soigneur": {
+  "w": 468,
+  "h": 1040,
+  "widths": [
+   400,
+   468
+  ]
+ },
+ "ferme-soigneur-2": {
+  "w": 468,
+  "h": 1040,
+  "widths": [
+   400,
+   468
+  ]
+ },
+ "ferme-nettoyage": {
+  "w": 468,
+  "h": 1040,
+  "widths": [
+   400,
+   468
+  ]
+ }
+}

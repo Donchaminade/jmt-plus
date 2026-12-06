@@ -1,0 +1,64 @@
+"""Pipeline images JMT PLUS : retouche + export responsive WebP/AVIF.
+Usage : placer les originaux dans image-sources/ (non versionné) puis python3 scripts/images.py
+  image-sources/generes/<nom>.jpg   visuels d'illustration
+  image-sources/ferme/<fichier>.png photos réelles fournies par le client"""
+import json, os
+from PIL import Image, ImageOps, ImageEnhance, ImageFilter
+import pathlib
+BASE=pathlib.Path(os.environ.get('IMAGE_SOURCES','image-sources'))
+G=str(BASE/'generes')+'/'
+R=str(BASE/'ferme')+'/'
+SRC={
+ # visuels générés (rendu photo réaliste)
+ 'hero-ferme':(G+'hero-ferme.jpg',[768,1280,1920],None),
+ 'truie-porcelets':(G+'truie-porcelets.jpg',[480,800,1200],None),
+ 'compost':(G+'compost.jpg',[480,800,1200],None),
+ 'viande-porc':(G+'viande-porc.jpg',[480,800,1200],None),
+ 'hygiene-enclos':(G+'hygiene-enclos.jpg',[480,800,1200],None),
+ 'porcs-vivants':(G+'porcs-vivants.jpg',[480,800,1200],None),
+ 'alimentation':(G+'alimentation.jpg',[480,800,1200],None),
+ 'gestion-sanitaire':(G+'gestion-sanitaire.jpg',[480,800,1200],None),
+ 'innovation':(G+'innovation.jpg',[480,800,1200],None),
+ # vraies photos de la ferme (client), retouchées
+ 'ferme-enclos':(R+'ferme-enclos.png',[480,800,1040],None),
+ 'ferme-porc-enclos':(R+'ferme-porc-enclos.png',[480,800,1040],None),
+ 'ferme-truie-porcelets':(R+'ferme-truie-porcelets.png',[480,720],None),
+ 'ferme-soigneur':(R+'ferme-soigneur.png',[400,468],None),
+ 'ferme-soigneur-2':(R+'ferme-soigneur-2.png',[400,468],None),
+ 'ferme-nettoyage':(R+'ferme-nettoyage.png',[400,468],None),
+}
+def retouch(im, real):
+    im=im.convert('RGB')
+    if real:
+        # balance des gris douce + contraste automatique
+        import numpy as np
+        a=np.asarray(im).astype(float); m=a.reshape(-1,3).mean(0); g=m.mean()
+        a=a*(0.6+0.4*(g/m)); im=Image.fromarray(a.clip(0,255).astype('uint8'))
+        im=ImageOps.autocontrast(im,cutoff=1)
+        im=ImageEnhance.Color(im).enhance(1.10)
+        im=ImageEnhance.Brightness(im).enhance(1.04)
+        im=im.filter(ImageFilter.MedianFilter(3))
+        im=im.filter(ImageFilter.UnsharpMask(radius=1.6,percent=90,threshold=2))
+    else:
+        im=ImageOps.autocontrast(im,cutoff=0.3)
+        im=ImageEnhance.Color(im).enhance(1.03)
+        im=im.filter(ImageFilter.UnsharpMask(radius=1.2,percent=50,threshold=2))
+    return im
+manifest={}
+out='public/images'
+for name,(path,widths,_) in SRC.items():
+    real=path.startswith(R)
+    im=retouch(Image.open(path),real)
+    w0,h0=im.size; manifest[name]={'w':w0,'h':h0,'widths':widths}
+    for w in widths:
+        h=round(h0*w/w0)
+        r=im.resize((w,h),Image.LANCZOS)
+        if w>w0: r=r.filter(ImageFilter.UnsharpMask(radius=1,percent=40,threshold=2))
+        r.save(f'{out}/{name}-{w}.webp','WEBP',quality=80,method=6)
+        r.save(f'{out}/{name}-{w}.avif','AVIF',quality=55,speed=6)
+# image Open Graph 1200x630
+im=retouch(Image.open(SRC['hero-ferme'][0]),False)
+w0,h0=im.size; tw,th=1200,630; s=max(tw/w0,th/h0); r=im.resize((round(w0*s),round(h0*s)),Image.LANCZOS)
+l=(r.width-tw)//2; t=(r.height-th)//2; r.crop((l,t,l+tw,t+th)).save('public/og-image.jpg',quality=85)
+json.dump(manifest,open('src/content/images.json','w'),indent=1)
+print('ok',len(manifest))

@@ -1,0 +1,58 @@
+# JMT PLUS SARL · Site vitrine
+
+Nouveau site de **JMT PLUS SARL**, entreprise d’élevage porcin à Ifangni (Plateau, Bénin) : porcs vivants, viande de porc et compost écologique.
+
+> ⭐ **Le projet vous plaît ? Laissez une étoile et forkez le dépôt !** ⭐ Star & Fork
+
+![Accueil desktop](docs/screenshots/accueil-desktop.jpg)
+
+## Pages
+| Page | Route |
+|---|---|
+| Accueil | `/` |
+| À propos | `/a-propos` |
+| Notre ferme | `/notre-ferme` |
+| Produits | `/produits` |
+| Processus de production | `/processus` |
+| Expertise | `/expertise` |
+| Blog (+ articles) | `/blog`, `/blog/:slug` |
+| Partenariats | `/partenariats` |
+| Témoignages | `/temoignages` |
+| Contact | `/contact` |
+
+## Charte
+- Blanc et vert dominants, rouge en accent (~10 %, boutons « Commander » uniquement)
+- Vert logo `#017F36` · vert profond `#0B3D22` · surface douce `#EEF6F0` · rouge CTA `#D32F2F` · rouge logo `#E63337` · texte `#101713`
+- Police : Plus Jakarta Sans (déjà utilisée sur le site actuel)
+- Logo vectorisé sans fond : `public/brand/` (SVG vert, SVG blanc, SVG monochrome, PNG transparents 512/1024), favicons dans `public/`
+
+## Stack
+React 19 · Vite · TypeScript · Tailwind CSS v4 · React Router, avec **prérendu statique** de chaque page (HTML complet pour le SEO), `sitemap.xml`, `robots.txt`, Open Graph et données structurées `Organization/LocalBusiness`.
+
+## Modifier les contenus
+- Textes, coordonnées, produits, témoignages : `src/content/site.ts`
+- Articles du blog (Markdown simple) : `src/content/blog.ts`
+- Contenus à fournir par le client : [`docs/CONTENU-A-FOURNIR.md`](docs/CONTENU-A-FOURNIR.md)
+- Formulaire (WhatsApp par défaut, e-mail optionnel) : [`docs/FORMULAIRE.md`](docs/FORMULAIRE.md)
+
+## Développement
+```bash
+npm install
+npm run dev      # développement
+npm run build    # build + prérendu dans dist/
+```
+Images : `python3 scripts/images.py` (retouche + export AVIF/WebP responsive). Captures : `python3 scripts/screenshots.py`.
+
+## Captures
+| Desktop | Mobile |
+|---|---|
+| ![Accueil](docs/screenshots/accueil-desktop.jpg) | ![Accueil mobile](docs/screenshots/accueil-mobile.jpg) |
+| ![Produits](docs/screenshots/produits-desktop.jpg) | ![Produits mobile](docs/screenshots/produits-mobile.jpg) |
+| ![Notre ferme](docs/screenshots/notre-ferme-desktop.jpg) | ![Menu mobile](docs/screenshots/menu-mobile.jpg) |
+| ![Contact](docs/screenshots/contact-desktop.jpg) | ![Contact mobile](docs/screenshots/contact-mobile.jpg) |
+
+Toutes les captures (11 pages × desktop/mobile) sont dans [`docs/screenshots/`](docs/screenshots/).
+
+---
+
+⭐ **Star & Fork** si ce travail vous inspire. Réalisé par [Donchaminade](https://github.com/Donchaminade).
