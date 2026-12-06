@@ -56,3 +56,7 @@ Toutes les captures (11 pages × desktop/mobile) sont dans [`docs/screenshots/`]
 ---
 
 ⭐ **Star & Fork** si ce travail vous inspire. Réalisé par [Donchaminade](https://github.com/Donchaminade).
+
+## Déploiement
+- Les pushs sur `main` ne déclenchent **pas** de déploiement automatique (`vercel.json` → `git.deploymentEnabled.main = false`) : la mise en production se fait uniquement après validation.
+- Les aperçus (preview) sont générés depuis la branche `apercu`.
