@@ -7,7 +7,9 @@
  * Les éléments marqués « // Source : site actuel » proviennent de https://jmtplus.gdsc-ul.com
  */
 
-export const SITE_URL = 'https://jmtplus.gdsc-ul.com' // À REMPLACER par le domaine définitif
+// URL publique du site : sert aux liens canoniques, au sitemap, au robots.txt, aux balises OG et au JSON-LD.
+// Bascule de domaine : remplacer cette seule valeur (ex. 'https://jmtplus.gdsc-ul.com'), puis rebâtir et redéployer.
+export const SITE_URL = 'https://jmt-plus.vercel.app' // À REMPLACER par le domaine définitif
 
 export const company = {
   name: 'JMT PLUS SARL', // Source : site actuel

@@ -25,7 +25,7 @@ Chaque élément provisoire y est signalé par le commentaire `// À REMPLACER p
 9. Infrastructures : surface, capacité, nombre de loges, équipements (textes actuellement généraux)
 10. Témoignages réels (nom, fonction, accord de publication). Les 6 avis affichés sont des **exemples** signalés comme tels.
 11. Photos supplémentaires de la ferme, de l’équipe et des produits (les photos réelles fournies sont dans la galerie « Notre ferme »)
-12. Domaine définitif (à renseigner dans `SITE_URL`)
+12. Domaine définitif (à renseigner dans `SITE_URL`, actuellement `https://jmt-plus.vercel.app` ; procédure de bascule dans le README)
 
 ## Images
 - Photos réelles de la ferme (fournies, retouchées) : `ferme-*` dans `public/images/`

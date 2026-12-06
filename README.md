@@ -60,3 +60,10 @@ Toutes les captures (11 pages × desktop/mobile) sont dans [`docs/screenshots/`]
 ## Déploiement
 - Les pushs sur `main` ne déclenchent **pas** de déploiement automatique (`vercel.json` → `git.deploymentEnabled.main = false`) : la mise en production se fait uniquement après validation.
 - Les aperçus (preview) sont générés depuis la branche `apercu`.
+- Production : https://jmt-plus.vercel.app (projet Vercel `jmt-plus`). Le domaine de production est public ; les aperçus restent protégés.
+
+### Bascule vers le domaine définitif (ex. jmtplus.gdsc-ul.com)
+1. Dans `src/content/site.ts`, remplacer la seule constante `SITE_URL` par le nouveau domaine (sans `/` final). Elle alimente les liens canoniques, le sitemap, le robots.txt, les balises OG/Twitter et le JSON-LD.
+2. Commit, puis redéployer en production.
+3. Dans Vercel (projet `jmt-plus` → Settings → Domains), ajouter le domaine, puis mettre à jour le DNS chez le registraire selon les valeurs indiquées par Vercel (CNAME `cname.vercel-dns.com` pour un sous-domaine).
+4. Optionnel : rediriger `jmt-plus.vercel.app` vers le nouveau domaine, et soumettre le nouveau sitemap dans Google Search Console.
