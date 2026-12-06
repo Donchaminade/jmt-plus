@@ -98,3 +98,17 @@
 @media (prefers-reduced-motion: reduce) {
   .anim-rise, .anim-pop, .anim-zoom { animation: fade 0.15s linear both; }
 }
+
+/* Héros : carrousel d’images en fondu enchaîné */
+.hero-slide { opacity: 0; transition: opacity 1.2s ease-in-out; }
+.hero-slide.is-active { opacity: 1; }
+.hero-zoom { transform: scale(1.06); transition: transform 7.5s linear; }
+.hero-slide.is-active .hero-zoom { transform: scale(1); }
+.hero-shade { background: linear-gradient(0deg, rgb(0 0 0 / 0.5), rgb(0 0 0 / 0.18)); }
+@media (min-width: 1024px) {
+  .hero-shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.25) 50%, rgb(0 0 0 / 0) 82%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { transition: none; }
+  .hero-zoom, .hero-slide.is-active .hero-zoom { transform: none; transition: none; }
+}

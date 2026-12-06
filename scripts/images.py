@@ -1,13 +1,15 @@
 """Pipeline images JMT PLUS : retouche + export responsive WebP/AVIF.
 Usage : placer les originaux dans image-sources/ (non versionné) puis python3 scripts/images.py
   image-sources/generes/<nom>.jpg   visuels d'illustration
-  image-sources/ferme/<fichier>.png photos réelles fournies par le client"""
+  image-sources/ferme/<fichier>.png photos réelles fournies par le client
+  image-sources/hero/<nom>.jpg      visuels du carrousel d'accueil (16:9)"""
 import json, os
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 import pathlib
 BASE=pathlib.Path(os.environ.get('IMAGE_SOURCES','image-sources'))
 G=str(BASE/'generes')+'/'
 R=str(BASE/'ferme')+'/'
+H=str(BASE/'hero')+'/'
 SRC={
  # visuels générés (rendu photo réaliste)
  'hero-ferme':(G+'hero-ferme.jpg',[768,1280,1920],None),
@@ -19,6 +21,12 @@ SRC={
  'alimentation':(G+'alimentation.jpg',[480,800,1200],None),
  'gestion-sanitaire':(G+'gestion-sanitaire.jpg',[480,800,1200],None),
  'innovation':(G+'innovation.jpg',[480,800,1200],None),
+ # carrousel du héros (visuels générés, 16:9)
+ 'hero-ferme-aube':(H+'hero-ferme-aube.jpg',[768,1280,1920],None),
+ 'hero-porcelets':(H+'hero-porcelets.jpg',[768,1280,1920],None),
+ 'hero-eleveur':(H+'hero-eleveur.jpg',[768,1280,1920],None),
+ 'hero-compost':(H+'hero-compost.jpg',[768,1280,1920],None),
+ 'hero-viande':(H+'hero-viande.jpg',[768,1280,1920],None),
  # vraies photos de la ferme (client), retouchées
  'ferme-enclos':(R+'ferme-enclos.png',[480,800,1040],None),
  'ferme-porc-enclos':(R+'ferme-porc-enclos.png',[480,800,1040],None),

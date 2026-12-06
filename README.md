@@ -47,6 +47,8 @@ Images : `python3 scripts/images.py` (retouche + export AVIF/WebP responsive). C
 | Desktop | Mobile |
 |---|---|
 | ![Accueil](docs/screenshots/accueil-desktop.jpg) | ![Accueil mobile](docs/screenshots/accueil-mobile.jpg) |
+| ![Héros, image 1](docs/screenshots/hero-desktop-1.jpg) | ![Héros mobile, image 2](docs/screenshots/hero-mobile-2.jpg) |
+| ![Héros, image 3](docs/screenshots/hero-desktop-3.jpg) | ![Héros mobile, image 3](docs/screenshots/hero-mobile-3.jpg) |
 | ![Produits](docs/screenshots/produits-desktop.jpg) | ![Produits mobile](docs/screenshots/produits-mobile.jpg) |
 | ![Notre ferme](docs/screenshots/notre-ferme-desktop.jpg) | ![Menu mobile](docs/screenshots/menu-mobile.jpg) |
 | ![Contact](docs/screenshots/contact-desktop.jpg) | ![Contact mobile](docs/screenshots/contact-mobile.jpg) |

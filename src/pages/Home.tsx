@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { ArrowRight, MapPin, Leaf, ShieldCheck, Sprout, HeartHandshake, Recycle } from 'lucide-react'
 import { Img } from '../components/Img'
+import { HeroCarousel } from '../components/HeroCarousel'
 import { Reveal } from '../components/Reveal'
 import { CtaBand } from '../components/CtaBand'
 import { company, homeHighlights, products, processSteps } from '../content/site'
@@ -9,34 +10,38 @@ import { PostCard } from './Blog'
 
 const highlightIcons = [ShieldCheck, Recycle, HeartHandshake]
 
+// Visuels d’illustration générés (rendu photo) ; à remplacer par de vraies photos de la ferme si le client en fournit.
+const heroSlides = [
+  { name: 'hero-ferme-aube', alt: 'Bâtiment d’élevage porcin au lever du soleil, entouré de palmiers', position: '65% center' },
+  { name: 'hero-porcelets', alt: 'Porcelets sur une litière de paille propre, la truie au repos derrière eux', position: '40% center' },
+  { name: 'hero-eleveur', alt: 'Éleveur en gants verts et bottes versant l’aliment dans l’auge des porcs', position: '60% center' },
+  { name: 'hero-compost', alt: 'Mains tenant du compost au-dessus d’un potager', position: 'center' },
+  { name: 'hero-viande', alt: 'Morceaux de viande de porc fraîche présentés sur une planche en bois', position: '70% center' },
+]
+
 export default function Home() {
   // Le dernier mot du slogan est mis en valeur en vert.
   const words = company.slogan.split(' ')
   const last = words.pop()
   return (
     <>
-      {/* Héros */}
+      {/* Héros : carrousel d’images en arrière-plan, texte fixe */}
       <section className="relative">
-        <div className="container-x grid items-center gap-8 pt-5 pb-16 sm:pt-14 lg:grid-cols-12 lg:gap-12 lg:pt-16 lg:pb-24">
-          <div className="lg:col-span-6">
-            <p className="inline-flex items-center gap-2 text-[14px] font-medium text-muted">
+        <HeroCarousel slides={heroSlides}>
+          <div className="max-w-2xl text-white">
+            <p className="anim-rise inline-flex items-center gap-2 text-[14px] font-medium text-white/85">
               <span className="size-1.5 rounded-full bg-eye" aria-hidden /> Élevage porcin · Ifangni, Bénin
             </p>
-            <h1 className="h-display mt-5">
-              {words.join(' ')} <span className="text-brand">{last}</span>
+            <h1 className="h-display mt-5 text-white">
+              {words.join(' ')} <span className="text-[#bfe5c9]">{last}</span>
             </h1>
-            <p className="lead mt-6 max-w-xl">{company.intro}</p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link to="/produits" className="btn-accent">Commander <ArrowRight className="size-4" aria-hidden /></Link>
-              <Link to="/contact" className="btn-ghost">Nous contacter</Link>
+            <p className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/90 sm:text-xl">{company.intro}</p>
+            <div className="anim-rise mt-9 flex gap-3">
+              <Link to="/produits" className="btn-accent flex-1 px-4 sm:flex-none sm:px-6">Commander <ArrowRight className="size-4" aria-hidden /></Link>
+              <Link to="/contact" className="btn-light flex-1 border-white/60 px-4 hover:bg-white hover:text-ink sm:flex-none sm:px-6">Nous contacter</Link>
             </div>
           </div>
-          <div className="order-first lg:order-none lg:col-span-6">
-            <div className="overflow-hidden rounded-[28px] bg-mint lg:rounded-[32px]">
-              <Img name="hero-ferme" alt="Bâtiment d’élevage ouvert avec loges en béton propres et porcs au repos, entouré de végétation tropicale" priority sizes="(min-width: 1024px) 600px, 100vw" className="aspect-[16/11] w-full object-cover lg:aspect-[4/5]" />
-            </div>
-          </div>
-        </div>
+        </HeroCarousel>
         <div className="border-y border-line">
           <ul className="container-x grid grid-cols-1 divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
             {[
