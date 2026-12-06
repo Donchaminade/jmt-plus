@@ -11,7 +11,7 @@ export const formatDate = (d: string) =>
 export function PostCard({ post }: { post: Post }) {
   return (
     <article className="group h-full">
-      <Link to={`/blog/${post.slug}`} className="img-zoom block overflow-hidden rounded-[24px] bg-mint">
+      <Link to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true" className="img-zoom block overflow-hidden rounded-[24px] bg-mint">
         <Img name={post.image} alt="" className="aspect-[16/10] w-full object-cover" sizes="(min-width: 768px) 380px, 100vw" />
       </Link>
       <p className="mt-5 text-[13px] font-semibold text-brand">{post.category}</p>

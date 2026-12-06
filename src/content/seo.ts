@@ -17,7 +17,7 @@ const pages: Record<string, { title: string; description: string }> = {
     description: 'Découvrez la ferme JMT PLUS à Ifangni : infrastructures, méthodes d’élevage, photos et bien-être animal.',
   },
   '/produits': {
-    title: `Produits · Porcs vivants, viande de porc et compost · ${company.name}`,
+    title: `Produits · Porcs, viande et compost · ${company.name}`,
     description: 'Commandez des porcs vivants, de la viande de porc fraîche et du compost écologique auprès de JMT PLUS SARL, au Bénin.',
   },
   '/processus': {
@@ -29,7 +29,7 @@ const pages: Record<string, { title: string; description: string }> = {
     description: 'Nutrition porcine, gestion d’élevage et innovation agricole : les savoir-faire de JMT PLUS SARL.',
   },
   '/blog': {
-    title: `Blog · Conseils, techniques et actualités · ${company.name}`,
+    title: `Blog · Conseils d’élevage · ${company.name}`,
     description: 'Conseils pour éleveurs, techniques agricoles et actualités de la filière porcine par JMT PLUS SARL.',
   },
   '/partenariats': {
@@ -78,7 +78,7 @@ export function getSeo(path: string): Seo {
     const post = posts.find((p) => `/blog/${p.slug}` === clean)
     if (post) {
       return {
-        title: `${post.title} · ${company.name}`,
+        title: post.title.length > 46 ? `${post.title} · JMT PLUS` : `${post.title} · ${company.name}`,
         description: post.excerpt,
         path: clean,
         image: `/images/${post.image}-1200.webp`,
