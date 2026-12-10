@@ -9,7 +9,7 @@ export const formatDate = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
 /** `showImage={false}` : carte sans vignette (accueil, « À lire aussi ») pour qu’une image n’apparaisse qu’une fois sur le site. */
-export function PostCard({ post, showImage = true }: { post: Post; showImage?: boolean }) {
+export function PostCard({ post, showImage = true, as: H = 'h3' }: { post: Post; showImage?: boolean; as?: 'h2' | 'h3' }) {
   return (
     <article className="group h-full">
       {showImage ? (
@@ -18,9 +18,9 @@ export function PostCard({ post, showImage = true }: { post: Post; showImage?: b
         </Link>
       ) : null}
       <p className={`${showImage ? 'mt-5' : 'border-t-2 border-brand pt-6'} text-[13px] font-semibold text-brand`}>{post.category}</p>
-      <h3 className="mt-2 text-xl leading-snug font-bold">
+      <H className="mt-2 text-xl leading-snug font-bold">
         <Link to={`/blog/${post.slug}`} className="transition-colors hover:text-brand">{post.title}</Link>
-      </h3>
+      </H>
       <p className="mt-3 text-[15px] leading-relaxed text-muted">{post.excerpt}</p>
       <p className="mt-4 text-[13px] text-muted"><time dateTime={post.date}>{formatDate(post.date)}</time> · {post.readingMinutes} min de lecture</p>
     </article>
@@ -48,7 +48,7 @@ export default function Blog() {
           ))}
         </div>
         <div className="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-          {list.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 80}><PostCard post={p} /></Reveal>)}
+          {list.map((p, i) => <Reveal key={p.slug} delay={(i % 3) * 80}><PostCard post={p} as="h2" /></Reveal>)}
         </div>
         {list.length === 0 && <p className="mt-10 text-muted">Aucun article dans cette catégorie pour le moment.</p>}
       </section>
