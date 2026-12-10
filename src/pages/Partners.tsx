@@ -9,7 +9,7 @@ const icons = [Sprout, Truck, TrendingUp]
 export default function Partners() {
   return (
     <>
-      <PageHeader eyebrow="Partenariats" title={<>Construisons ensemble une filière <span className="text-brand">plus durable</span></>} lead="Agriculteurs, distributeurs, investisseurs : plusieurs façons de collaborer avec JMT PLUS SARL." image="innovation" imageAlt="Agronome consultant une tablette près des andains de compost" />
+      <PageHeader eyebrow="Partenariats" title={<>Construisons ensemble une filière <span className="text-brand">plus durable</span></>} lead="Agriculteurs, distributeurs, investisseurs : plusieurs façons de collaborer avec JMT PLUS SARL." image="partenariats-visite" imageAlt="Un acheteur en visite et le responsable de la ferme discutant le long des loges" />
       <section className="container-x py-20 sm:py-28">
         <div className="grid gap-6 lg:grid-cols-3">
           {partnerships.map((p, i) => {

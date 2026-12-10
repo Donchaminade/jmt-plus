@@ -8,7 +8,7 @@ import { expertise } from '../content/site'
 export default function Expertise() {
   return (
     <>
-      <PageHeader eyebrow="Expertise" title={<>Des compétences techniques au service de <span className="text-brand">la filière</span></>} lead="Nutrition, conduite d’élevage et innovation : notre savoir-faire se construit sur le terrain, jour après jour." image="gestion-sanitaire" imageAlt="Vétérinaire examinant un porc et prenant des notes" />
+      <PageHeader eyebrow="Expertise" title={<>Des compétences techniques au service de <span className="text-brand">la filière</span></>} lead="Nutrition, conduite d’élevage et innovation : notre savoir-faire se construit sur le terrain, jour après jour." image="expertise-equipe" imageAlt="Deux techniciens de la ferme discutant dans l’allée centrale d’un bâtiment d’élevage" />
       <section className="container-x py-20 sm:py-28">
         <div className="grid gap-8 lg:grid-cols-3">
           {expertise.map((e, i) => (

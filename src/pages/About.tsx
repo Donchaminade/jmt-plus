@@ -106,7 +106,7 @@ export default function About() {
 
       <section className="container-x pt-20 sm:pt-28">
         <Reveal className="overflow-hidden rounded-[32px] bg-mint">
-          <Img name="hygiene-enclos" alt="Employé équipé de gants et d’un masque lavant une loge au jet d’eau" className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" sizes="(min-width: 1200px) 1140px, 100vw" />
+          <Img name="a-propos-panorama" alt="Vue aérienne des bâtiments d’élevage de la ferme JMT PLUS, entourés de palmiers et de verdure" className="aspect-[16/9] w-full object-cover sm:aspect-[21/9]" sizes="(min-width: 1200px) 1140px, 100vw" />
         </Reveal>
       </section>
       <CtaBand />

@@ -91,7 +91,7 @@ export function getSeo(path: string): Seo {
         title: post.title.length > 46 ? `${post.title} · JMT PLUS` : `${post.title} · ${company.name}`,
         description: post.excerpt,
         path: clean,
-        image: `/images/${post.image}-1200.webp`,
+        image: `/images/${post.cover}-1024.webp`,
         type: 'article',
         jsonLd: [
           {
@@ -100,7 +100,7 @@ export function getSeo(path: string): Seo {
             headline: post.title,
             description: post.excerpt,
             datePublished: post.date,
-            image: `${SITE_URL}/images/${post.image}-1200.webp`,
+            image: `${SITE_URL}/images/${post.cover}-1024.webp`,
             articleSection: post.category,
             inLanguage: 'fr',
             mainEntityOfPage: `${SITE_URL}${clean}`,

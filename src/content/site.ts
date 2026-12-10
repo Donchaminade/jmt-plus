@@ -152,6 +152,8 @@ export type Product = {
   id: string
   name: string
   image: string
+  /** visuel distinct pour la page d’accueil (une image générée ne doit apparaître qu’une fois sur le site) */
+  homeImage: string
   summary: string
   points: string[]
   order: string
@@ -163,6 +165,7 @@ export const products: Product[] = [
     id: 'porcs-vivants',
     name: 'Porcs vivants',
     image: 'porcs-vivants',
+    homeImage: 'accueil-porcelet-bras',
     summary: 'Des porcs élevés sur notre ferme, suivis et bien nourris, pour les éleveurs, les charcutiers et les particuliers.',
     points: ['Porcelets sevrés', 'Porcs d’engraissement', 'Reproducteurs (sur demande)', 'Vente à l’unité ou par lot'],
     order: 'Bonjour JMT PLUS, je souhaite commander des porcs vivants. Pouvez-vous m’indiquer les disponibilités et les prix ?',
@@ -171,6 +174,7 @@ export const products: Product[] = [
     id: 'viande-de-porc',
     name: 'Viande de porc',
     image: 'viande-porc',
+    homeImage: 'accueil-boucherie',
     summary: 'Une viande fraîche issue de nos élevages, préparée avec soin dans le respect des règles d’hygiène.',
     points: ['Carcasses et demi-carcasses', 'Découpes (côtes, filet, travers…)', 'Commandes pour restaurants et événements', 'Livraison selon zone'],
     order: 'Bonjour JMT PLUS, je souhaite commander de la viande de porc. Pouvez-vous m’indiquer les morceaux disponibles et les prix ?',
@@ -179,6 +183,7 @@ export const products: Product[] = [
     id: 'compost-ecologique',
     name: 'Compost écologique',
     image: 'compost',
+    homeImage: 'accueil-compost-sacs',
     summary: 'Un compost organique issu de la transformation du lisier, pour enrichir naturellement les sols.',
     points: ['Maraîchage et cultures vivrières', 'Jardins et pépinières', 'Vente en sacs ou en vrac', 'Conseils d’utilisation'],
     order: 'Bonjour JMT PLUS, je souhaite commander du compost écologique. Pouvez-vous m’indiquer les formats et les prix ?',
@@ -212,7 +217,7 @@ export const processSteps = [
   {
     id: 'compost',
     title: 'Transformation du lisier en compost',
-    image: 'compost',
+    image: 'process-tamisage',
     text: 'Le lisier est collecté, mélangé à des matières végétales, puis composté et retourné régulièrement jusqu’à maturité. Le résultat : un amendement organique qui nourrit les sols.',
     points: ['Collecte du lisier', 'Compostage et retournements', 'Maturation, tamisage, ensachage'],
   },
@@ -223,13 +228,13 @@ export const processSteps = [
 export const expertise = [
   {
     title: 'Nutrition porcine',
-    image: 'alimentation',
+    image: 'expertise-nutrition',
     text: 'Formulation de rations équilibrées à partir de matières premières locales, adaptées à chaque stade de production pour optimiser la croissance et la santé.',
     points: ['Rations par stade', 'Valorisation des ressources locales', 'Suivi de la consommation'],
   },
   {
     title: 'Gestion d’élevage',
-    image: 'gestion-sanitaire',
+    image: 'expertise-pesee',
     text: 'Organisation des bandes, suivi de la reproduction, hygiène et biosécurité : une conduite d’élevage rigoureuse et documentée au quotidien.',
     points: ['Suivi de reproduction', 'Biosécurité', 'Tenue des registres'],
   },

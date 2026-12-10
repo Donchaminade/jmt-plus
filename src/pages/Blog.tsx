@@ -8,13 +8,16 @@ import { categories, posts, type Post } from '../content/blog'
 export const formatDate = (d: string) =>
   new Date(`${d}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
 
-export function PostCard({ post }: { post: Post }) {
+/** `showImage={false}` : carte sans vignette (accueil, « À lire aussi ») pour qu’une image n’apparaisse qu’une fois sur le site. */
+export function PostCard({ post, showImage = true }: { post: Post; showImage?: boolean }) {
   return (
     <article className="group h-full">
-      <Link to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true" className="img-zoom block overflow-hidden rounded-[24px] bg-mint">
-        <Img name={post.image} alt="" className="aspect-[16/10] w-full object-cover" sizes="(min-width: 768px) 380px, 100vw" />
-      </Link>
-      <p className="mt-5 text-[13px] font-semibold text-brand">{post.category}</p>
+      {showImage ? (
+        <Link to={`/blog/${post.slug}`} tabIndex={-1} aria-hidden="true" className="img-zoom block overflow-hidden rounded-[24px] bg-mint">
+          <Img name={post.image} alt="" className="aspect-[16/10] w-full object-cover" sizes="(min-width: 768px) 380px, 100vw" />
+        </Link>
+      ) : null}
+      <p className={`${showImage ? 'mt-5' : 'border-t-2 border-brand pt-6'} text-[13px] font-semibold text-brand`}>{post.category}</p>
       <h3 className="mt-2 text-xl leading-snug font-bold">
         <Link to={`/blog/${post.slug}`} className="transition-colors hover:text-brand">{post.title}</Link>
       </h3>

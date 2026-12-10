@@ -41,7 +41,7 @@ npm install
 npm run dev      # développement
 npm run build    # build + prérendu dans dist/
 ```
-Images : `python3 scripts/images.py` (retouche + export AVIF/WebP responsive). Captures : `python3 scripts/screenshots.py`.
+Images : `python3 scripts/images.py` (retouche + export AVIF/WebP responsive). Règle : une image générée n’apparaît qu’une seule fois sur le site (les vraies photos du client peuvent être répétées) ; vérification après `npm run build` : `npm run check:images`. Captures : `python3 scripts/screenshots.py`.
 
 ## Captures
 | Desktop | Mobile |

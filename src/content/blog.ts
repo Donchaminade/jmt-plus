@@ -3,7 +3,7 @@
  * Pour publier un article : ajoutez un objet dans `posts` (le plus récent en premier).
  * Le champ `body` accepte un Markdown simple : ## titre, ### sous-titre, paragraphes,
  * listes « - », listes numérotées « 1. », **gras** et *italique*.
- * Images disponibles : voir src/content/images.json (ex. 'compost', 'gestion-sanitaire').
+ * Images disponibles : voir src/content/images.json (chaque image générée ne doit servir qu’une seule fois : lancer `npm run check:images`).
  */
 
 export const categories = ['Conseils pour éleveurs', 'Techniques agricoles', 'Actualités du secteur'] as const
@@ -15,7 +15,10 @@ export type Post = {
   excerpt: string
   category: Category
   date: string // AAAA-MM-JJ
+  /** vignette de la liste du blog */
   image: string
+  /** visuel de tête de l’article (distinct de la vignette : chaque image générée n’apparaît qu’une fois) */
+  cover: string
   readingMinutes: number
   body: string
 }
@@ -27,7 +30,8 @@ export const posts: Post[] = [
     excerpt: 'Quelques règles simples, appliquées chaque jour, suffisent à réduire fortement les risques de maladies dans un élevage de porcs.',
     category: 'Conseils pour éleveurs',
     date: '2026-12-01',
-    image: 'hygiene-enclos',
+    image: 'blog-biosecurite-entree',
+    cover: 'article-biosecurite-lavage',
     readingMinutes: 4,
     body: `
 La biosécurité regroupe toutes les mesures qui empêchent les maladies d’entrer dans un élevage, puis de s’y propager. Elle coûte peu et protège l’essentiel : la santé des animaux et le revenu de l’éleveur.
@@ -67,7 +71,8 @@ Notez les entrées et sorties d’animaux, les traitements, les vaccinations et 
     excerpt: 'Le lisier de porc peut devenir un excellent amendement organique. Voici les grandes étapes pour le composter correctement.',
     category: 'Techniques agricoles',
     date: '2026-11-20',
-    image: 'compost',
+    image: 'blog-compost-andains',
+    cover: 'article-compost-potager',
     readingMinutes: 5,
     body: `
 Le lisier de porc est riche en éléments nutritifs. Épandu brut, il peut brûler les cultures, dégager des odeurs et polluer l’eau. Composté, il devient un amendement stable, plus facile à transporter et à utiliser.
@@ -100,7 +105,8 @@ Incorporez le compost au sol avant la plantation ou en surface autour des cultur
     excerpt: 'Maladie virale sans traitement ni vaccin largement disponible, la PPA se combat d’abord par la prévention. Les points clés à connaître.',
     category: 'Actualités du secteur',
     date: '2026-11-05',
-    image: 'gestion-sanitaire',
+    image: 'blog-ppa-barriere',
+    cover: 'article-ppa-desinfection',
     readingMinutes: 4,
     body: `
 La peste porcine africaine (PPA) est une maladie virale qui touche uniquement les porcs. Elle ne se transmet pas à l’homme, mais elle peut décimer un élevage et désorganiser toute une filière. Elle est présente dans plusieurs pays d’Afrique de l’Ouest.

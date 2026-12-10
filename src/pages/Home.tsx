@@ -96,7 +96,7 @@ export default function Home() {
               <Reveal key={p.id} delay={i * 80}>
                 <Link to={`/produits#${p.id}`} className="img-zoom group block h-full overflow-hidden rounded-[28px] border border-line bg-white">
                   <div className="overflow-hidden bg-mint">
-                    <Img name={p.image} alt={p.name} className="aspect-[4/3] w-full object-cover" sizes="(min-width: 768px) 380px, 100vw" />
+                    <Img name={p.homeImage} alt={p.name} className="aspect-[4/3] w-full object-cover" sizes="(min-width: 768px) 380px, 100vw" />
                   </div>
                   <div className="p-7">
                     <h3 className="text-xl font-bold">{p.name}</h3>
@@ -161,7 +161,7 @@ export default function Home() {
           <Link to="/blog" className="link-arrow shrink-0">Tous les articles <ArrowRight className="size-4" aria-hidden /></Link>
         </Reveal>
         <div className="mt-12 grid gap-8 md:grid-cols-3">
-          {posts.slice(0, 3).map((p, i) => <Reveal key={p.slug} delay={i * 80}><PostCard post={p} /></Reveal>)}
+          {posts.slice(0, 3).map((p, i) => <Reveal key={p.slug} delay={i * 80}><PostCard post={p} showImage={false} /></Reveal>)}
         </div>
       </section>
 

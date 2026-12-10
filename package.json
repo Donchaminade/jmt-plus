@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -p . && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "check:images": "node scripts/check-images-uniques.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

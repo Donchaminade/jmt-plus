@@ -80,6 +80,154 @@
    1200
   ]
  },
+ "accueil-porcelet-bras": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "accueil-boucherie": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "accueil-compost-sacs": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "ferme-pediluve": {
+  "w": 864,
+  "h": 1152,
+  "widths": [
+   480,
+   768
+  ]
+ },
+ "ferme-abreuvoir": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "a-propos-panorama": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   768,
+   1024
+  ]
+ },
+ "process-tamisage": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "expertise-equipe": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "expertise-nutrition": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "expertise-pesee": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "partenariats-visite": {
+  "w": 1152,
+  "h": 864,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "blog-biosecurite-entree": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "blog-compost-andains": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "blog-ppa-barriere": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   480,
+   800,
+   1024
+  ]
+ },
+ "article-biosecurite-lavage": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   768,
+   1024
+  ]
+ },
+ "article-compost-potager": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   768,
+   1024
+  ]
+ },
+ "article-ppa-desinfection": {
+  "w": 1280,
+  "h": 720,
+  "widths": [
+   768,
+   1024
+  ]
+ },
  "hero-ferme-aube": {
   "w": 1280,
   "h": 720,

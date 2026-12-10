@@ -60,7 +60,7 @@ export default function Farm() {
           </Reveal>
           <Reveal delay={80}>
             <div className="overflow-hidden rounded-[28px] bg-mint">
-              <Img name="hygiene-enclos" alt="Employé équipé lavant une loge au jet d’eau" className="aspect-[4/5] w-full object-cover" />
+              <Img name="ferme-pediluve" alt="Employé en combinaison blanche passant ses bottes dans un pédiluve avant d’entrer dans le bâtiment d’élevage" className="aspect-[4/5] w-full object-cover" />
             </div>
           </Reveal>
         </div>
@@ -81,7 +81,7 @@ export default function Farm() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <Reveal>
             <div className="overflow-hidden rounded-[28px]">
-              <Img name="truie-porcelets" alt="Truie allaitant ses porcelets sur un sol propre et sec" className="aspect-[4/3] w-full object-cover" />
+              <Img name="ferme-abreuvoir" alt="Porc buvant à une tétine d’abreuvoir dans une loge propre" className="aspect-[4/3] w-full object-cover" />
             </div>
           </Reveal>
           <Reveal delay={80}>

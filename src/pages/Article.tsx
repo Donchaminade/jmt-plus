@@ -24,7 +24,7 @@ export default function Article() {
         </header>
         <div className="container-x mt-10 max-w-5xl">
           <div className="overflow-hidden rounded-[28px] bg-mint">
-            <Img name={post.image} alt="" priority className="aspect-[16/9] w-full object-cover" sizes="(min-width: 1024px) 1000px, 100vw" />
+            <Img name={post.cover} alt="" priority className="aspect-[16/9] w-full object-cover" sizes="(min-width: 1024px) 1000px, 100vw" />
           </div>
         </div>
         <div className="container-x prose-jmt max-w-3xl py-12">
@@ -35,7 +35,7 @@ export default function Article() {
         <section className="border-t border-line bg-paper py-16 sm:py-20">
           <div className="container-x">
             <h2 className="text-2xl font-bold">À lire aussi</h2>
-            <div className="mt-10 grid gap-8 md:grid-cols-2">{others.map((p) => <PostCard key={p.slug} post={p} />)}</div>
+            <div className="mt-10 grid gap-8 md:grid-cols-2">{others.map((p) => <PostCard key={p.slug} post={p} showImage={false} />)}</div>
           </div>
         </section>
       )}
