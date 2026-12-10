@@ -58,11 +58,22 @@ def retouch(im, real):
 FOUNDER=BASE/'fondateur'/'fondateur.png'
 if FOUNDER.exists():
     SRC['fondateur']=(str(FOUNDER),[400,800],None)
+FOUNDER_CENTER_X=0.48   # centre horizontal du visage (fraction de la largeur)
+FOUNDER_TOP_AIR=0.09    # fond uni ajouté au-dessus de la tête (fraction de la hauteur)
 def crop_4_5(im):
+    """Portrait 4:5 : prolonge le fond uni au-dessus de la tête (couleur échantillonnée sur la
+    bande supérieure), puis recadre en 4:5 centré sur le visage. Le sujet n'est pas modifié."""
+    import numpy as np
     w,h=im.size
-    if w/h>0.8:
-        nw=round(h*0.8); x=(w-nw)//2; return im.crop((x,0,x+nw,h))
-    nh=round(w/0.8); return im.crop((0,0,w,min(h,nh)))
+    top=np.asarray(im.crop((0,0,w,max(4,h//60)))).reshape(-1,3)
+    bg=tuple(int(v) for v in np.median(top,axis=0))
+    pad=round(h*FOUNDER_TOP_AIR)
+    canvas=Image.new('RGB',(w,h+pad),bg); canvas.paste(im,(0,pad))
+    W,H=canvas.size; nw=min(W,round(H*0.8))
+    x=min(max(0,round(W*FOUNDER_CENTER_X-nw/2)),W-nw)
+    if nw<round(H*0.8):  # image trop étroite : on coupe le bas plutôt que les côtés
+        H=round(nw/0.8)
+    return canvas.crop((x,0,x+nw,H))
 manifest={}
 out='public/images'
 for name,(path,widths,_) in SRC.items():

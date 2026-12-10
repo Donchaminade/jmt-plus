@@ -116,7 +116,7 @@ export const about = {
     // Présentation rédigée uniquement à partir des faits fournis par le client (fondation, direction, vision).
     bio: 'Monsieur TOKIN Joseph Mahoutondji a fondé JMT PLUS SARL le 9 avril 2025 et en assure la direction. Il porte l’ambition de faire de l’entreprise une référence de la production porcine de qualité et de la valorisation écologique des déchets d’élevage, au Bénin et en Afrique de l’Ouest.',
     // Portrait : image « fondateur » générée par scripts/images.py depuis image-sources/fondateur/fondateur.png.
-    // Activé automatiquement dès que l’image existe ; sinon le monogramme « JT » est affiché.
+    // Source : client (portrait officiel). Si l’image manque, le monogramme « JT » est affiché.
     photo: ('fondateur' in images ? 'fondateur' : null) as string | null,
   },
 }
