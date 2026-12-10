@@ -1,5 +1,5 @@
 import { Link } from 'react-router'
-import { Phone, MapPin, Mail } from 'lucide-react'
+import { Phone, MapPin, Mail, Clock } from 'lucide-react'
 import { Logo } from './Logo'
 import { company, contact, whatsappLink } from '../content/site'
 import { FacebookIcon, WhatsAppIcon } from './icons'
@@ -45,8 +45,9 @@ export function Footer() {
               <li key={p.tel} className="flex gap-3"><Phone className="mt-0.5 size-4 shrink-0 text-white/60" aria-hidden /><a href={`tel:${p.tel}`} className="hover:text-white">{p.label}</a></li>
             ))}
             {contact.email && (
-              <li className="flex gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-white/60" aria-hidden /><a href={`mailto:${contact.email}`} className="hover:text-white">{contact.email}</a></li>
+              <li className="flex gap-3"><Mail className="mt-0.5 size-4 shrink-0 text-white/60" aria-hidden /><a href={`mailto:${contact.email}`} className="break-all hover:text-white">{contact.email}</a></li>
             )}
+            <li className="flex gap-3"><Clock className="mt-0.5 size-4 shrink-0 text-white/60" aria-hidden /><span>{contact.hours.filter((h) => h.opens).map((h) => <span key={h.label} className="block">{h.label}{'\u00a0'}: {h.time}</span>)}</span></li>
           </ul>
           <Link to="/contact" className="btn mt-7 bg-white !py-3 text-forest hover:bg-mint">Nous écrire</Link>
         </div>

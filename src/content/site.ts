@@ -2,13 +2,15 @@
  * CONTENU CENTRAL DU SITE JMT PLUS SARL
  * ------------------------------------------------------------
  * Tous les textes, coordonnées et éléments éditoriaux sont ici.
- * Les éléments marqués « // À REMPLACER par le client » sont provisoires :
- * ils doivent être validés ou remplacés par JMT PLUS SARL avant la mise en production.
+ * Les éléments marqués « // À REMPLACER par le client » sont encore provisoires.
+ * Les éléments marqués « // Source : client » ont été fournis par JMT PLUS SARL (décembre 2026).
  * Les éléments marqués « // Source : site actuel » proviennent de https://jmtplus.gdsc-ul.com
  */
 
 // URL publique du site : sert aux liens canoniques, au sitemap, au robots.txt, aux balises OG et au JSON-LD.
 // Bascule de domaine : remplacer cette seule valeur (ex. 'https://jmtplus.gdsc-ul.com'), puis rebâtir et redéployer.
+import images from './images.json'
+
 export const SITE_URL = 'https://jmt-plus.vercel.app' // À REMPLACER par le domaine définitif
 
 export const company = {
@@ -30,11 +32,10 @@ export const contact = {
     { label: '+229 01 97 82 30 84', tel: '+2290197823084' },
     { label: '+229 01 40 82 36 35', tel: '+2290140823635' },
   ],
-  // À REMPLACER par le client : numéro WhatsApp à confirmer (par défaut, le premier numéro du site actuel).
+  // Source : client (confirmé)
   whatsapp: { label: '+229 01 97 82 30 84', number: '2290197823084' },
-  // À REMPLACER par le client : le site actuel affiche « contact@example.com » (adresse factice).
-  // Tant que la valeur est null, le site n’affiche pas d’e-mail et renvoie vers le formulaire / WhatsApp.
-  email: null as string | null,
+  // Source : client
+  email: 'jmtplusinfo@gmail.com' as string | null,
   // Source : site actuel
   address: {
     line: 'Commune d’Ifangni, Département du Plateau',
@@ -45,8 +46,12 @@ export const contact = {
   },
   // Position du centre d’Ifangni (OpenStreetMap / Nominatim). À REMPLACER par les coordonnées GPS exactes de la ferme.
   geo: { lat: 6.6806, lng: 2.7183 },
-  // À REMPLACER par le client : horaires d’ouverture (ex. 'Lundi – Samedi · 8 h – 18 h'). Masqués tant que null.
-  hours: null as string | null,
+  // Source : client. `opens`/`closes` alimentent les données structurées (openingHoursSpecification).
+  hours: [
+    { label: 'Lundi – Vendredi', time: '08 h – 18 h', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '08:00', closes: '18:00' },
+    { label: 'Samedi', time: '08 h – 14 h', days: ['Saturday'], opens: '08:00', closes: '14:00' },
+    { label: 'Dimanche', time: 'Fermé', days: [] as string[], opens: null, closes: null },
+  ] as { label: string; time: string; days: string[]; opens: string | null; closes: string | null }[],
   socials: [
     // Source : site actuel (page Contact)
     { name: 'Facebook', url: 'https://www.facebook.com/share/1Cn1FhGFAE/' },
@@ -77,32 +82,42 @@ export const homeHighlights = [
 /* --------------------------------------------------------------- À propos */
 
 export const about = {
-  // Source : site actuel (page À propos), légèrement reformulé. À REMPLACER / compléter par le client (date de création, étapes clés).
+  // Source : client — date de création
+  foundingDate: '2025-04-09',
+  // Source : client — histoire (orthographe et typographie corrigées)
   story: [
-    'Fondée pour moderniser l’élevage porcin au Bénin, JMT PLUS SARL a grandi d’une petite exploitation à un acteur engagé de la filière agroalimentaire.',
-    'Depuis sa création, l’entreprise a mis en place des pratiques durables d’élevage et de transformation. En valorisant le lisier en compost, elle contribue à la fertilité des terres, à une agriculture plus saine et à la sécurité alimentaire des populations locales.',
+    'JMT PLUS SARL est une entreprise béninoise fondée le 9 avril 2025 et dirigée par Monsieur TOKIN Joseph Mahoutondji, avec l’ambition de contribuer au développement du secteur agricole et agroalimentaire au Bénin.',
+    'Née de la volonté de répondre aux besoins croissants des populations en protéines animales et de promouvoir des pratiques agricoles respectueuses de l’environnement, l’entreprise a orienté ses activités vers la production porcine et la valorisation des sous-produits de l’élevage.',
+    'À travers son approche fondée sur l’économie circulaire, elle ambitionne de transformer le lisier de porc en compost écologique de qualité, destiné à améliorer la fertilité des sols et à soutenir une agriculture plus durable.',
+    'Aujourd’hui, la société construit progressivement son identité autour de trois valeurs fondamentales : la qualité, l’innovation et la responsabilité environnementale.',
+    'Son ambition est de devenir une référence dans la production porcine et la valorisation écologique des déchets d’élevage au Bénin et en Afrique de l’Ouest.',
   ],
-  // À REMPLACER par le client : vision officielle
+  // Source : client
   vision:
-    'Devenir une référence de l’élevage porcin moderne et durable au Bénin, reconnue pour la qualité de ses produits et le respect de l’environnement.',
-  // À REMPLACER par le client : mission officielle
+    'La société vise à devenir une entreprise agroalimentaire de référence au Bénin et en Afrique de l’Ouest dans la production porcine de qualité et la valorisation écologique des déchets d’élevage, en contribuant à la sécurité alimentaire, à la protection de l’environnement et au développement d’une agriculture durable.',
+  // Source : client
   mission:
-    'Produire une viande de porc saine et de qualité, valoriser les ressources locales et soutenir l’économie rurale grâce à un modèle d’élevage responsable et circulaire.',
-  // À REMPLACER par le client : valeurs officielles
+    'Nous nous engageons à satisfaire les besoins du marché en offrant des produits alimentaires sains et savoureux, tout en contribuant activement à une agriculture durable grâce à la production et à la commercialisation d’un amendement organique de premier choix.',
+  // Source : client — six valeurs fondamentales
+  valuesIntro: 'Chez JMT PLUS SARL, nos actions reposent sur six valeurs fondamentales.',
   values: [
-    { title: 'Qualité', text: 'Hygiène, traçabilité et rigueur à chaque étape de l’élevage.' },
-    { title: 'Respect animal', text: 'Des animaux bien logés, bien nourris et suivis au quotidien.' },
-    { title: 'Durabilité', text: 'Rien ne se perd : le lisier devient compost pour les sols.' },
-    { title: 'Proximité', text: 'Des relations de confiance avec nos clients et partenaires locaux.' },
+    { icon: 'quality', title: 'Qualité', text: 'Garantir des produits répondant aux exigences de nos clients.' },
+    { icon: 'innovation', title: 'Innovation', text: 'Développer des solutions agricoles performantes et durables.' },
+    { icon: 'environment', title: 'Responsabilité environnementale', text: 'Préserver la nature grâce à la valorisation des déchets d’élevage.' },
+    { icon: 'commitment', title: 'Engagement', text: 'Travailler avec détermination et professionnalisme.' },
+    { icon: 'integrity', title: 'Intégrité', text: 'Construire des relations fondées sur la transparence et la confiance.' },
+    { icon: 'social', title: 'Impact social', text: 'Contribuer à la sécurité alimentaire, à l’emploi et au développement local.' },
   ],
   founder: {
-    // Source : données structurées du site actuel (« DibeRebecca »). À REMPLACER : orthographe exacte, titre et biographie à confirmer par le client.
-    name: 'Dibe Rebecca',
-    role: 'Fondatrice', // À REMPLACER par le client
-    // À REMPLACER par le client : biographie et mot de la fondatrice
-    bio: 'À l’origine de JMT PLUS SARL, notre fondatrice porte la conviction qu’un élevage porcin moderne, propre et responsable peut nourrir durablement les familles béninoises tout en créant des emplois locaux.',
-    // À REMPLACER par le client : photo officielle (aucune photo réelle n’est utilisée pour l’instant)
-    photo: null as string | null,
+    // Source : client
+    name: 'Joseph Mahoutondji TOKIN',
+    initials: 'JT',
+    role: 'Fondateur et dirigeant',
+    // Présentation rédigée uniquement à partir des faits fournis par le client (fondation, direction, vision).
+    bio: 'Monsieur TOKIN Joseph Mahoutondji a fondé JMT PLUS SARL le 9 avril 2025 et en assure la direction. Il porte l’ambition de faire de l’entreprise une référence de la production porcine de qualité et de la valorisation écologique des déchets d’élevage, au Bénin et en Afrique de l’Ouest.',
+    // Portrait : image « fondateur » générée par scripts/images.py depuis image-sources/fondateur/fondateur.png.
+    // Activé automatiquement dès que l’image existe ; sinon le monogramme « JT » est affiché.
+    photo: ('fondateur' in images ? 'fondateur' : null) as string | null,
   },
 }
 

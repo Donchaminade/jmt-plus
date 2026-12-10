@@ -1,9 +1,19 @@
-import { Eye, Target, Check, User } from 'lucide-react'
+import { Eye, Target, BadgeCheck, Lightbulb, Leaf, Flag, Handshake, Users } from 'lucide-react'
 import { PageHeader } from '../components/PageHeader'
 import { Reveal } from '../components/Reveal'
 import { Img } from '../components/Img'
 import { CtaBand } from '../components/CtaBand'
 import { about, company } from '../content/site'
+
+const valueIcons: Record<string, typeof BadgeCheck> = {
+  quality: BadgeCheck,
+  innovation: Lightbulb,
+  environment: Leaf,
+  commitment: Flag,
+  integrity: Handshake,
+  social: Users,
+}
+const founderAlt = 'Joseph Mahoutondji TOKIN, fondateur et dirigeant de JMT PLUS SARL'
 
 export default function About() {
   return (
@@ -14,7 +24,7 @@ export default function About() {
       <section className="container-x grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow">Notre histoire</p>
-          <h2 className="h-section mt-4">D’une petite exploitation à un acteur engagé</h2>
+          <h2 className="h-section mt-4">Une entreprise béninoise née en 2025</h2>
         </Reveal>
         <Reveal className="space-y-5 text-[17px] leading-relaxed text-muted lg:col-span-7 lg:col-start-6" delay={80}>
           {about.story.map((p, i) => <p key={i}>{p}</p>)}
@@ -41,42 +51,55 @@ export default function About() {
       <section className="container-x py-20 sm:py-28">
         <Reveal className="max-w-2xl">
           <p className="eyebrow">Nos valeurs</p>
-          <h2 className="h-section mt-4">Ce qui guide notre travail au quotidien</h2>
+          <h2 className="h-section mt-4">Six valeurs fondamentales</h2>
+          <p className="mt-5 text-[17px] leading-relaxed text-muted">{about.valuesIntro}</p>
         </Reveal>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {about.values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 70} className="border-t-2 border-brand pt-6">
-              <h3 className="text-xl font-bold">{v.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-muted">{v.text}</p>
-            </Reveal>
-          ))}
-        </div>
+        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {about.values.map((v, i) => {
+            const Icon = valueIcons[v.icon] ?? BadgeCheck
+            return (
+              <Reveal key={v.title} as="li" delay={(i % 3) * 70} className="card flex h-full flex-col p-7 sm:p-8">
+                <span className="inline-flex size-11 items-center justify-center rounded-full bg-mint text-brand"><Icon className="size-5" aria-hidden /></span>
+                <h3 className="mt-6 text-xl font-bold">{v.title}</h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-muted">{v.text}</p>
+              </Reveal>
+            )
+          })}
+        </ul>
       </section>
 
-      {/* Fondatrice */}
+      {/* Fondateur */}
       <section className="bg-mint py-20 sm:py-28">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
-          <Reveal className="lg:col-span-5">
+          <Reveal className="mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
             {about.founder.photo ? (
-              <img src={about.founder.photo} alt={about.founder.name} className="aspect-[4/5] w-full rounded-[28px] object-cover" />
+              <div className="overflow-hidden rounded-[28px] bg-white">
+                <Img name={about.founder.photo} alt={founderAlt} className="aspect-[4/5] w-full object-cover object-top" sizes="(min-width: 1024px) 460px, 90vw" />
+              </div>
             ) : (
-              <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[28px] border border-mint-200 bg-white text-center">
-                <img src="/brand/logo-mark.svg" alt="" width={120} height={70} className="w-28 opacity-90" />
-                <User className="mt-8 size-6 text-muted" aria-hidden />
-                <p className="mt-2 px-8 text-[14px] text-muted">Portrait de la fondatrice à venir</p>
+              <div className="flex aspect-[4/5] w-full flex-col items-center justify-center rounded-[28px] border border-mint-200 bg-white text-center" role="img" aria-label={`Monogramme de ${about.founder.name}`}>
+                <span className="inline-flex size-36 items-center justify-center rounded-full bg-forest text-[44px] font-bold tracking-[0.04em] text-white sm:size-40" aria-hidden>{about.founder.initials}</span>
+                <img src="/brand/logo-mark.svg" alt="" width={120} height={70} className="mt-10 w-20 opacity-90" />
               </div>
             )}
           </Reveal>
           <Reveal className="lg:col-span-6 lg:col-start-7" delay={80}>
-            <p className="eyebrow">La fondatrice</p>
+            <p className="eyebrow">Le fondateur</p>
             <h2 className="h-section mt-4">{about.founder.name}</h2>
             <p className="mt-2 text-[15px] font-semibold text-muted">{about.founder.role}, {company.name}</p>
             <p className="mt-6 text-[17px] leading-relaxed text-ink/80">{about.founder.bio}</p>
-            <ul className="mt-8 space-y-3">
-              {['Élevage moderne et responsable', 'Valorisation du lisier en compost', 'Création d’emplois locaux'].map((t) => (
-                <li key={t} className="flex items-center gap-3 text-[15px] font-medium"><Check className="size-4 text-brand" aria-hidden />{t}</li>
+            <dl className="mt-8 grid gap-4 border-t border-mint-200 pt-6 sm:grid-cols-3">
+              {[
+                ['Fondation', '9 avril 2025'],
+                ['Fonction', about.founder.role],
+                ['Siège', 'Ifangni, Bénin'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt className="text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">{k}</dt>
+                  <dd className="mt-1 text-[15px] font-semibold text-ink">{v}</dd>
+                </div>
               ))}
-            </ul>
+            </dl>
           </Reveal>
         </div>
       </section>

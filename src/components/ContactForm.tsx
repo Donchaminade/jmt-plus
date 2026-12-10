@@ -1,11 +1,12 @@
 import { useState, type FormEvent } from 'react'
-import { Check, Send } from 'lucide-react'
-import { whatsappLink } from '../content/site'
+import { Check, Send, Mail } from 'lucide-react'
+import { contact, whatsappLink } from '../content/site'
 import { WhatsAppIcon } from './icons'
 
 /**
  * Formulaire de contact.
- * - Par défaut (aucun service configuré) : le message est envoyé via WhatsApp, pré-rempli.
+ * - Par défaut (aucun service configuré) : le message est envoyé via WhatsApp, pré-rempli,
+ *   ou par e-mail (mailto vers l’adresse de l’entreprise) avec le bouton « Par e-mail ».
  * - Si VITE_CONTACT_API=1 est défini au build, le formulaire appelle la fonction serverless /api/contact
  *   (voir api/contact.ts et docs/FORMULAIRE.md) qui envoie un e-mail via Resend.
  */
@@ -13,11 +14,14 @@ const USE_API = import.meta.env.VITE_CONTACT_API === '1'
 
 export function ContactForm({ subjects, defaultSubject }: { subjects: string[]; defaultSubject?: string }) {
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
+  const [via, setVia] = useState<'whatsapp' | 'email'>('whatsapp')
   const [errors, setErrors] = useState<Record<string, string>>({})
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     const form = e.currentTarget
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null
+    const channel = submitter?.value === 'email' && contact.email ? 'email' : 'whatsapp'
     const f = new FormData(form)
     const data = Object.fromEntries(['name', 'phone', 'email', 'subject', 'message', 'company'].map((k) => [k, String(f.get(k) ?? '').trim()]))
     const errs: Record<string, string> = {}
@@ -42,7 +46,12 @@ export function ContactForm({ subjects, defaultSubject }: { subjects: string[]; 
       }
       return
     }
-    window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+    setVia(channel)
+    if (channel === 'email' && contact.email) {
+      window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(`[Site web] ${data.subject}`)}&body=${encodeURIComponent(text)}`
+    } else {
+      window.open(whatsappLink(text), '_blank', 'noopener,noreferrer')
+    }
     setState('sent')
   }
 
@@ -79,16 +88,23 @@ export function ContactForm({ subjects, defaultSubject }: { subjects: string[]; 
         {err('message')}
       </div>
       <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
-      <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col-reverse gap-3 sm:col-span-2">
         <p className="text-[13px] text-muted" aria-live="polite">
-          {state === 'sent' && (USE_API ? <span className="inline-flex items-center gap-1.5 text-brand"><Check className="size-4" /> Message envoyé, merci !</span> : <span className="inline-flex items-center gap-1.5 text-brand"><Check className="size-4" /> WhatsApp s’est ouvert avec votre message.</span>)}
+          {state === 'sent' && (USE_API ? <span className="inline-flex items-center gap-1.5 text-brand"><Check className="size-4" /> Message envoyé, merci !</span> : <span className="inline-flex items-center gap-1.5 text-brand"><Check className="size-4" /> {via === 'email' ? 'Votre messagerie s’est ouverte avec votre message.' : 'WhatsApp s’est ouvert avec votre message.'}</span>)}
           {state === 'error' && <span className="text-accent">Envoi impossible pour le moment. Écrivez-nous sur WhatsApp.</span>}
-          {state === 'idle' && (USE_API ? 'Nous vous répondons rapidement.' : 'Votre message s’ouvrira dans WhatsApp, prêt à envoyer.')}
+          {state === 'idle' && (USE_API ? 'Nous vous répondons rapidement.' : contact.email ? 'Votre message s’ouvrira dans WhatsApp ou votre messagerie, prêt à envoyer.' : 'Votre message s’ouvrira dans WhatsApp, prêt à envoyer.')}
         </p>
-        <button type="submit" className="btn-brand shrink-0 whitespace-nowrap" disabled={state === 'sending'}>
-          {USE_API ? <Send className="size-4" /> : <WhatsAppIcon className="size-4" />}
-          {state === 'sending' ? 'Envoi…' : 'Envoyer le message'}
-        </button>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+          {!USE_API && contact.email && (
+            <button type="submit" name="via" value="email" className="btn-ghost whitespace-nowrap">
+              <Mail className="size-4" aria-hidden /> Par e-mail
+            </button>
+          )}
+          <button type="submit" name="via" value="whatsapp" className="btn-brand whitespace-nowrap" disabled={state === 'sending'}>
+            {USE_API ? <Send className="size-4" aria-hidden /> : <WhatsAppIcon className="size-4" />}
+            {state === 'sending' ? 'Envoi…' : USE_API ? 'Envoyer le message' : 'Envoyer sur WhatsApp'}
+          </button>
+        </div>
       </div>
     </form>
   )

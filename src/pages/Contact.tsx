@@ -13,7 +13,7 @@ export default function Contact() {
   const cards = [
     { icon: Phone, title: 'Téléphone', body: contact.phones.map((p) => <a key={p.tel} href={`tel:${p.tel}`} className="block hover:text-brand">{p.label}</a>) },
     { icon: WhatsAppIcon, title: 'WhatsApp', body: <a href={whatsappLink('Bonjour JMT PLUS, je vous contacte depuis votre site web.')} target="_blank" rel="noopener noreferrer" className="hover:text-brand">{contact.whatsapp.label}</a> },
-    { icon: Mail, title: 'E-mail', body: contact.email ? <a href={`mailto:${contact.email}`} className="hover:text-brand">{contact.email}</a> : <a href="#formulaire" className="hover:text-brand">Écrivez-nous via le formulaire</a> },
+    { icon: Mail, title: 'E-mail', body: contact.email ? <a href={`mailto:${contact.email}`} className="break-all hover:text-brand">{contact.email}</a> : <a href="#formulaire" className="hover:text-brand">Écrivez-nous via le formulaire</a> },
     { icon: MapPin, title: 'Localisation', body: <span>{contact.address.line}<br />{contact.address.country}</span> },
   ]
   return (
@@ -42,7 +42,18 @@ export default function Contact() {
           </div>
           <a href={mapLink} target="_blank" rel="noopener noreferrer" className="link-arrow text-[15px]">Ouvrir la carte en grand</a>
           <div className="card mt-2 space-y-4 p-7">
-            {contact.hours && <p className="flex items-center gap-3 text-[15px]"><Clock className="size-4 text-brand" aria-hidden /> {contact.hours}</p>}
+            <div>
+              <p className="flex items-center gap-3 text-[15px] font-semibold"><Clock className="size-4 text-brand" aria-hidden /> Horaires d’ouverture</p>
+              <dl className="mt-3 space-y-1.5 pl-7 text-[15px]">
+                {contact.hours.map((h) => (
+                  <div key={h.label} className="flex justify-between gap-4">
+                    <dt className="text-muted">{h.label}</dt>
+                    <dd className={`font-medium tabular-nums ${h.opens ? 'text-ink' : 'text-muted'}`}>{h.time}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            {contact.email && <a href={`mailto:${contact.email}`} className="flex items-center gap-3 text-[15px] hover:text-brand"><Mail className="size-4 text-brand" aria-hidden /> {contact.email}</a>}
             <a href={`tel:${contact.phones[0].tel}`} className="flex items-center gap-3 text-[15px] hover:text-brand"><Phone className="size-4 text-brand" aria-hidden /> Appeler le {contact.phones[0].label}</a>
             {contact.socials.map((s) => (
               <a key={s.name} href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-[15px] hover:text-brand"><FacebookIcon className="size-4 text-brand" /> Suivez-nous sur {s.name}</a>

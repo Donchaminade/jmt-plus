@@ -2,7 +2,8 @@
 Usage : placer les originaux dans image-sources/ (non versionné) puis python3 scripts/images.py
   image-sources/generes/<nom>.jpg   visuels d'illustration
   image-sources/ferme/<fichier>.png photos réelles fournies par le client
-  image-sources/hero/<nom>.jpg      visuels du carrousel d'accueil (16:9)"""
+  image-sources/hero/<nom>.jpg      visuels du carrousel d'accueil (16:9)
+  image-sources/fondateur/fondateur.png  portrait officiel du fondateur (recadré en 4:5, visage non modifié)"""
 import json, os
 from PIL import Image, ImageOps, ImageEnhance, ImageFilter
 import pathlib
@@ -52,11 +53,22 @@ def retouch(im, real):
         im=ImageEnhance.Color(im).enhance(1.03)
         im=im.filter(ImageFilter.UnsharpMask(radius=1.2,percent=50,threshold=2))
     return im
+# Portrait du fondateur (facultatif) : recadrage 4:5 centré, haut du cadre conservé ; seules
+# des corrections globales légères sont appliquées (aucune retouche du visage).
+FOUNDER=BASE/'fondateur'/'fondateur.png'
+if FOUNDER.exists():
+    SRC['fondateur']=(str(FOUNDER),[400,800],None)
+def crop_4_5(im):
+    w,h=im.size
+    if w/h>0.8:
+        nw=round(h*0.8); x=(w-nw)//2; return im.crop((x,0,x+nw,h))
+    nh=round(w/0.8); return im.crop((0,0,w,min(h,nh)))
 manifest={}
 out='public/images'
 for name,(path,widths,_) in SRC.items():
     real=path.startswith(R)
     im=retouch(Image.open(path),real)
+    if name=='fondateur': im=crop_4_5(im)
     w0,h0=im.size; manifest[name]={'w':w0,'h':h0,'widths':widths}
     for w in widths:
         h=round(h0*w/w0)

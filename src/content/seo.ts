@@ -1,4 +1,4 @@
-import { SITE_URL, company, contact } from './site'
+import { SITE_URL, company, contact, about } from './site'
 import { posts } from './blog'
 
 export type Seo = { title: string; description: string; path: string; image?: string; type?: 'website' | 'article'; jsonLd?: object[] }
@@ -61,7 +61,17 @@ export function organizationLd() {
     slogan: company.slogan,
     description: company.intro,
     telephone: contact.phones.map((p) => p.tel),
-    ...(contact.email ? { email: contact.email } : {}),
+    ...(contact.email ? { email: contact.email } : {}),
+    foundingDate: about.foundingDate,
+    founder: {
+      '@type': 'Person',
+      name: about.founder.name,
+      jobTitle: about.founder.role,
+      ...(about.founder.photo ? { image: `${SITE_URL}/images/${about.founder.photo}-800.webp` } : {}),
+    },
+    openingHoursSpecification: contact.hours
+      .filter((h) => h.opens && h.closes)
+      .map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })),
     address: {
       '@type': 'PostalAddress',
       addressLocality: contact.address.locality,
